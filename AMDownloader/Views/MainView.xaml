@@ -753,7 +753,7 @@
                                 Value="Left" />
                     </Style>
 
-                    <Style x:Key="HeaderCenterAlignedStyle"
+                    <!--<Style x:Key="HeaderCenterAlignedStyle"
                            TargetType="{x:Type GridViewColumnHeader}">
                         <Setter Property="HorizontalContentAlignment"
                                 Value="Center" />
@@ -763,7 +763,7 @@
                            TargetType="{x:Type GridViewColumnHeader}">
                         <Setter Property="HorizontalContentAlignment"
                                 Value="Right" />
-                    </Style>
+                    </Style>-->
 
                     <Style x:Key="DownloadsGridIconStyle"
                            TargetType="{x:Type Image}">
@@ -900,6 +900,7 @@
 
                 <ListView.View>
                     <GridView x:Name="DownloadsGridView">
+                        <!--Name-->
                         <GridViewColumn HeaderTemplate="{StaticResource HeaderTemplate}"
                                         HeaderContainerStyle="{StaticResource HeaderLeftAlignedStyle}"
                                         Width="200"
@@ -929,6 +930,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
+                        <!--Type-->
                         <GridViewColumn HeaderTemplate="{StaticResource HeaderTemplate}"
                                         HeaderContainerStyle="{StaticResource HeaderLeftAlignedStyle}"
                                         Header="Type"
@@ -947,6 +949,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
+                        <!--Status-->
                         <GridViewColumn HeaderTemplate="{StaticResource HeaderTemplate}"
                                         HeaderContainerStyle="{StaticResource HeaderLeftAlignedStyle}"
                                         Header="Status"
@@ -973,6 +976,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
+                        <!--Progress-->
                         <GridViewColumn HeaderTemplate="{StaticResource HeaderTemplate}"
                                         HeaderContainerStyle="{StaticResource HeaderLeftAlignedStyle}"
                                         Header="Progress"
@@ -999,8 +1003,9 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
+                        <!--Downloaded-->
                         <GridViewColumn HeaderTemplate="{StaticResource HeaderTemplate}"
-                                        HeaderContainerStyle="{StaticResource HeaderRightAlignedStyle}"
+                                        HeaderContainerStyle="{StaticResource HeaderLeftAlignedStyle}"
                                         Header="Downloaded"
                                         Width="100">
                             <GridViewColumn.CellTemplate>
@@ -1018,8 +1023,9 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
+                        <!--Size-->
                         <GridViewColumn HeaderTemplate="{StaticResource HeaderTemplate}"
-                                        HeaderContainerStyle="{StaticResource HeaderRightAlignedStyle}"
+                                        HeaderContainerStyle="{StaticResource HeaderLeftAlignedStyle}"
                                         Header="Size"
                                         Width="76">
                             <GridViewColumn.CellTemplate>
@@ -1037,8 +1043,9 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
+                        <!--Speed-->
                         <GridViewColumn HeaderTemplate="{StaticResource HeaderTemplate}"
-                                        HeaderContainerStyle="{StaticResource HeaderRightAlignedStyle}"
+                                        HeaderContainerStyle="{StaticResource HeaderLeftAlignedStyle}"
                                         Header="Speed"
                                         Width="76">
                             <GridViewColumn.CellTemplate>
@@ -1056,8 +1063,9 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
+                        <!--Connections-->
                         <GridViewColumn HeaderTemplate="{StaticResource HeaderTemplate}"
-                                        HeaderContainerStyle="{StaticResource HeaderRightAlignedStyle}"
+                                        HeaderContainerStyle="{StaticResource HeaderLeftAlignedStyle}"
                                         Header="Connections"
                                         Width="80">
                             <GridViewColumn.CellTemplate>
@@ -1093,8 +1101,9 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
+                        <!--ETA-->
                         <GridViewColumn HeaderTemplate="{StaticResource HeaderTemplate}"
-                                        HeaderContainerStyle="{StaticResource HeaderRightAlignedStyle}"
+                                        HeaderContainerStyle="{StaticResource HeaderLeftAlignedStyle}"
                                         Header="ETA"
                                         Width="76">
                             <GridViewColumn.CellTemplate>
@@ -1112,6 +1121,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
+                        <!--Location-->
                         <GridViewColumn HeaderTemplate="{StaticResource HeaderTemplate}"
                                         HeaderContainerStyle="{StaticResource HeaderLeftAlignedStyle}"
                                         Header="Location"
@@ -1148,6 +1158,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
+                        <!--URL-->
                         <GridViewColumn HeaderTemplate="{StaticResource HeaderTemplate}"
                                         HeaderContainerStyle="{StaticResource HeaderLeftAlignedStyle}"
                                         Header="URL"
@@ -1185,8 +1196,9 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
+                        <!--Completed-->
                         <GridViewColumn HeaderTemplate="{StaticResource HeaderTemplate}"
-                                        HeaderContainerStyle="{StaticResource HeaderRightAlignedStyle}"
+                                        HeaderContainerStyle="{StaticResource HeaderLeftAlignedStyle}"
                                         Header="Completed"
                                         Width="148">
                             <GridViewColumn.CellTemplate>
@@ -1204,6 +1216,7 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
+                        <!--HTTP Status-->
                         <GridViewColumn HeaderTemplate="{StaticResource HeaderTemplate}"
                                         HeaderContainerStyle="{StaticResource HeaderLeftAlignedStyle}"
                                         Header="HTTP Status"
