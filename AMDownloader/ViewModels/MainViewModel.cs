@@ -349,6 +349,7 @@ namespace AMDownloader.ViewModels
                                 httpClient: _client,
                                 id: sourceObjects[i].Id,
                                 url: sourceObjects[i].Url,
+                                userAgent: sourceObjects[i].UserAgent,
                                 destination: sourceObjects[i].Destination,
                                 overwrite: sourceObjects[i].Overwrite,
                                 createdOn: sourceObjects[i].CreatedOn,
@@ -492,6 +493,7 @@ namespace AMDownloader.ViewModels
                 {
                     itemsCreated = CreateObjects(
                         addDownloadViewModel.ExplodedUrls,
+                        addDownloadViewModel.UserAgent,
                         addDownloadViewModel.SaveLocation,
                         addDownloadViewModel.ReplacementMode,
                         ct);
@@ -938,6 +940,7 @@ namespace AMDownloader.ViewModels
                             Index = index++,
                             Id = item.Id,
                             Url = item.Url,
+                            UserAgent = item.UserAgent,
                             Destination = item.Destination,
                             CreatedOn = item.CreatedOn,
                             CompletedOn = item.CompletedOn,
@@ -1131,11 +1134,12 @@ namespace AMDownloader.ViewModels
         /// Creates new <see cref="DownloaderObjectModel"/>s from the params.
         /// </summary>
         /// <param name="urls">The URLs to the files to add.</param>
+        /// <param name="userAgent"></param>
         /// <param name="saveToFolder">The folder where to download the files.</param>
         /// <param name="replacementMode">How to treat pre-existing files.</param>
         /// <param name="ct">The <see cref="CancellationToken"/> to cancel the process.</param>
         /// <returns>An array of <see cref="DownloaderObjectModel"/>s which have been successfully created.</returns>
-        private DownloaderObjectModel[] CreateObjects(IEnumerable<string> urls, string saveToFolder, FileReplacementMode replacementMode, CancellationToken ct)
+        private DownloaderObjectModel[] CreateObjects(IEnumerable<string> urls, string userAgent, string saveToFolder, FileReplacementMode replacementMode, CancellationToken ct)
         {
             List<DownloaderObjectModel> existingItems = DownloadItemsCollection
                 .Where(x => x.Status != DownloadStatus.Completed && x.Status != DownloadStatus.Errored)
@@ -1194,6 +1198,7 @@ namespace AMDownloader.ViewModels
                 item = new DownloaderObjectModel(
                     httpClient: _client,
                     url: url,
+                    userAgent: userAgent,
                     destination: filePath,
                     overwrite: replacementMode == FileReplacementMode.Overwrite,
                     downloadCreated: Download_Created,

@@ -1177,8 +1177,28 @@
                             </GridViewColumn.CellTemplate>
                         </GridViewColumn>
 
+                        <!--User Agent-->
                         <GridViewColumn HeaderTemplate="{StaticResource HeaderTemplate}"
-                                        HeaderContainerStyle="{StaticResource HeaderRightAlignedStyle}"
+                                        HeaderContainerStyle="{StaticResource HeaderLeftAlignedStyle}"
+                                        Header="User Agent"
+                                        Width="200">
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Style="{StaticResource DownloadsGridRowStyle}" />
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Style="{StaticResource DownloadsGridTextBlockStyle}"
+                                                   Text="{Binding UserAgent}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+
+                        <!--Added-->
+                        <GridViewColumn HeaderTemplate="{StaticResource HeaderTemplate}"
+                                        HeaderContainerStyle="{StaticResource HeaderLeftAlignedStyle}"
                                         Header="Added"
                                         Width="148">
                             <GridViewColumn.CellTemplate>

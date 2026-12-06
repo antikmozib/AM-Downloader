@@ -33,7 +33,7 @@
       <Value Profile="(Default)">700</Value>
     </Setting>
     <Setting Name="AddWindowHeight" Type="System.String" Scope="User">
-      <Value Profile="(Default)">260</Value>
+      <Value Profile="(Default)">350</Value>
     </Setting>
     <Setting Name="AddDownloadWindowFontSize" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">14</Value>
@@ -76,6 +76,9 @@
     </Setting>
     <Setting Name="AutoClearOldDownloads" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
+    </Setting>
+    <Setting Name="UserAgent" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
     </Setting>
   </Settings>
 </SettingsFile>

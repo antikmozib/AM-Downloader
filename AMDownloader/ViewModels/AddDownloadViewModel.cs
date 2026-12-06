@@ -42,6 +42,7 @@ namespace AMDownloader.ViewModels
         public string SaveLocation { get; set; }
         public ObservableCollection<FileReplacementMode> ReplacementModes { get; }
         public FileReplacementMode ReplacementMode { get; set; }
+        public string UserAgent { get; set; }
         public bool Enqueue { get; set; }
         public bool StartDownload { get; set; }
         /// <summary>
@@ -62,6 +63,7 @@ namespace AMDownloader.ViewModels
                 ReplacementModes.Add(mode);
             }
             ReplacementMode = Settings.Default.ReplacementMode;
+            UserAgent = Settings.Default.UserAgent;
             Enqueue = Settings.Default.EnqueueAddedItems;
             StartDownload = Settings.Default.StartDownloadingAddedItems;
             ItemsAdded = false;

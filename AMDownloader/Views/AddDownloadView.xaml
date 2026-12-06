@@ -34,6 +34,8 @@
             <RowDefinition Height="auto" />
             <RowDefinition Height="16" />
             <RowDefinition Height="auto" />
+            <RowDefinition Height="16" />
+            <RowDefinition Height="auto" />
         </Grid.RowDefinitions>
 
         <Grid>
@@ -98,19 +100,6 @@
         <DockPanel Grid.Row="6"
                    LastChildFill="True">
             <StackPanel Orientation="Horizontal">
-                <Label Content="_On Conflict: "
-                       Target="{Binding ElementName=ReplacementModeComboBox}" />
-
-                <ComboBox x:Name="ReplacementModeComboBox"
-                          ItemsSource="{Binding ReplacementModes}"
-                          SelectedItem="{Binding Path=ReplacementMode}"
-                          Width="96" />
-
-                <Rectangle Width="0.5"
-                           Fill="{x:Static SystemColors.ActiveBorderBrush}"
-                           VerticalAlignment="Stretch"
-                           Margin="8 0 8 0" />
-
                 <CheckBox x:Name="EnqueueCheckBox"
                           Content="_Enqueue"
                           IsChecked="{Binding Enqueue, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
@@ -126,6 +115,7 @@
 
             <StackPanel Orientation="Horizontal"
                         DockPanel.Dock="Right">
+                <!--Add button-->
                 <Button x:Name="AddButton"
                         Margin="0 0 8 0"
                         Content="_Add"
@@ -144,5 +134,40 @@
 
             <Border />
         </DockPanel>
+
+        <Expander Grid.Row="8"
+                  Header="More Options"
+                  IsExpanded="True">
+            <StackPanel Orientation="Vertical">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="auto" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="auto" />
+                        <RowDefinition Height="8" />
+                        <RowDefinition Height="auto" />
+                    </Grid.RowDefinitions>
+
+                    <Label Content="_On Conflict: "
+                           Target="{Binding ElementName=ReplacementModeComboBox}" />
+
+                    <ComboBox x:Name="ReplacementModeComboBox"
+                              Grid.Column="1"
+                              ItemsSource="{Binding ReplacementModes}"
+                              SelectedItem="{Binding Path=ReplacementMode}" />
+
+                    <Label Grid.Row="2"
+                           Content="_User Agent: "
+                           Target="{Binding ElementName=UserAgentTextBox}" />
+
+                    <TextBox x:Name="UserAgentTextBox"
+                             Grid.Row="2"
+                             Grid.Column="1"
+                             Text="{Binding UserAgent, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                </Grid>
+            </StackPanel>
+        </Expander>
     </Grid>
 </Window>

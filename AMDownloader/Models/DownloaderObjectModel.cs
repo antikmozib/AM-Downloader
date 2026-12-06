@@ -68,6 +68,8 @@ namespace AMDownloader.Models
 
         public string Url { get; }
 
+        public string UserAgent { get; }
+
         public string Name => Path.GetFileName(Destination);
 
         /// <summary>
@@ -150,6 +152,7 @@ namespace AMDownloader.Models
         public DownloaderObjectModel(
             HttpClient httpClient,
             string url,
+            string userAgent,
             string destination,
             bool overwrite,
             EventHandler downloadCreated,
@@ -160,6 +163,7 @@ namespace AMDownloader.Models
                 httpClient: httpClient,
                 id: Guid.NewGuid().ToString(),
                 url: url,
+                userAgent: userAgent,
                 destination: destination,
                 overwrite: overwrite,
                 createdOn: DateTime.Now,
@@ -179,6 +183,7 @@ namespace AMDownloader.Models
             HttpClient httpClient,
             string id,
             string url,
+            string userAgent,
             string destination,
             bool overwrite,
             DateTime createdOn,
@@ -200,6 +205,7 @@ namespace AMDownloader.Models
             _overwrite = overwrite;
             Id = id;
             Url = url;
+            UserAgent = userAgent;
             Destination = destination;
             CreatedOn = createdOn;
             CompletedOn = completedOn;
@@ -463,7 +469,8 @@ namespace AMDownloader.Models
 
             try
             {
-                using (var request = new HttpRequestMessage(HttpMethod.Get, downloadUri))
+                // Get download metadata first; nothing is downloaded at this stage
+                using (var request = BuildHttpRequestMsg(downloadUri))
                 {
                     using var response = await _httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, _ctLinked);
 
@@ -572,7 +579,7 @@ namespace AMDownloader.Models
 
                             try
                             {
-                                using var connRequestMsg = new HttpRequestMessage(HttpMethod.Get, downloadUri);
+                                using var connRequestMsg = BuildHttpRequestMsg(downloadUri);
                                 if (SupportsResume)
                                 {
                                     connRequestMsg.Headers.Range = new RangeHeaderValue(connStartPos, connEndPos - 1);
@@ -702,6 +709,18 @@ namespace AMDownloader.Models
 
                 throw;
             }
+        }
+
+        private HttpRequestMessage BuildHttpRequestMsg(Uri downloadUri)
+        {
+            var httpRequestMsg = new HttpRequestMessage(HttpMethod.Get, downloadUri);
+            // Add custom user agent
+            if (!string.IsNullOrEmpty(UserAgent))
+            {
+                httpRequestMsg.Headers.UserAgent.ParseAdd(UserAgent);
+            }
+
+            return httpRequestMsg;
         }
 
         private void StartMeasuringStats()

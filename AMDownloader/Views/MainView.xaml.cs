@@ -310,6 +310,10 @@ namespace AMDownloader.Views
                     columnToSort = "Url";
                     break;
 
+                case "User Agent":
+                    columnToSort = "UserAgent";
+                    break;
+
                 case "Added":
                     columnToSort = "CreatedOn";
                     break;
