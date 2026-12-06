@@ -334,5 +334,17 @@ namespace AMDownloader.Properties {
                 this["UserAgent"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool AddWindowMoreOptionsExpanded {
+            get {
+                return ((bool)(this["AddWindowMoreOptionsExpanded"]));
+            }
+            set {
+                this["AddWindowMoreOptionsExpanded"] = value;
+            }
+        }
     }
 }

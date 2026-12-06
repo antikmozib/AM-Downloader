@@ -470,9 +470,9 @@ namespace AMDownloader.Models
             try
             {
                 // Get download metadata first; nothing is downloaded at this stage
-                using (var request = BuildHttpRequestMsg(downloadUri))
+                using (var metadataRequestMsg = BuildHttpRequestMsg(downloadUri))
                 {
-                    using var response = await _httpClient.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, _ctLinked);
+                    using var response = await _httpClient.SendAsync(metadataRequestMsg, HttpCompletionOption.ResponseHeadersRead, _ctLinked);
 
                     // Ensure the URL returns a valid HTTP status code.
                     StatusCode = response.StatusCode;

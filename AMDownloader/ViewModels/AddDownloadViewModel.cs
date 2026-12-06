@@ -270,6 +270,7 @@ namespace AMDownloader.ViewModels
             RaiseEvent(Closing);
 
             // Save settings.
+            Settings.Default.UserAgent = UserAgent;
             Settings.Default.ReplacementMode = ReplacementMode;
             Settings.Default.EnqueueAddedItems = Enqueue;
             Settings.Default.StartDownloadingAddedItems = StartDownload;

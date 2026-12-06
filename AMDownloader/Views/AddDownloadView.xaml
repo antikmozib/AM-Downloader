@@ -34,7 +34,7 @@
             <RowDefinition Height="auto" />
             <RowDefinition Height="16" />
             <RowDefinition Height="auto" />
-            <RowDefinition Height="16" />
+            <RowDefinition Height="8" />
             <RowDefinition Height="auto" />
         </Grid.RowDefinitions>
 
@@ -136,10 +136,10 @@
         </DockPanel>
 
         <Expander Grid.Row="8"
-                  Header="More Options"
-                  IsExpanded="True">
+                  Header="Mo_re Options"
+                  IsExpanded="{Binding Source={x:Static properties:Settings.Default}, Path=AddWindowMoreOptionsExpanded, Mode=TwoWay}">
             <StackPanel Orientation="Vertical">
-                <Grid>
+                <Grid Margin="0 8 0 0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="auto" />
                         <ColumnDefinition Width="*" />
@@ -165,6 +165,7 @@
                     <TextBox x:Name="UserAgentTextBox"
                              Grid.Row="2"
                              Grid.Column="1"
+                             VerticalContentAlignment="Center"
                              Text="{Binding UserAgent, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
                 </Grid>
             </StackPanel>
