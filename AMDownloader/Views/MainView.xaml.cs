@@ -213,7 +213,7 @@ namespace AMDownloader.Views
 
             aboutDialog.HyperlinkClicked += (s, e) =>
             {
-                Process.Start("explorer.exe", e.Href);
+                Process.Start(new ProcessStartInfo(e.Href) { UseShellExecute = true });
             };
 
             aboutDialog.Buttons.Add(new TaskDialogButton(ButtonType.Ok));
@@ -451,7 +451,7 @@ namespace AMDownloader.Views
 
             taskDialog.HyperlinkClicked += (s, e) =>
             {
-                Process.Start("explorer.exe", e.Href);
+                Process.Start(new ProcessStartInfo(e.Href) { UseShellExecute = true });
             };
 
             taskDialog.Buttons.Add(downloadButton);
@@ -467,12 +467,12 @@ namespace AMDownloader.Views
             {
                 if (!string.IsNullOrEmpty(latestUpdateInfo.FileUrl))
                 {
-                    Process.Start("explorer.exe", latestUpdateInfo.FileUrl);
+                    Process.Start(new ProcessStartInfo(latestUpdateInfo.FileUrl) { UseShellExecute = true });
                     Close();
                 }
                 else
                 {
-                    Process.Start("explorer.exe", latestUpdateInfo.UpdateInfoUrl);
+                    Process.Start(new ProcessStartInfo(latestUpdateInfo.UpdateInfoUrl) { UseShellExecute = true });
                 }
             }
             else if (result == noReminderButton)

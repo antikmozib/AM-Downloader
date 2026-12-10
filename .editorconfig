@@ -253,3 +253,6 @@ dotnet_diagnostic.IDE0028.severity = none
 
 # IDE0051: Remove unused private members
 dotnet_diagnostic.IDE0051.severity = none
+
+# IDE0120: Simplify LINQ expression
+dotnet_diagnostic.IDE0120.severity = silent
