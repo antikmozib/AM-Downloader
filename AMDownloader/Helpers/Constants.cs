@@ -24,7 +24,7 @@ namespace AMDownloader.Helpers
 
         public const string TempDownloadExtension = ".AMDownload";
 
-        public const string UpdateApiAddress = @"https://api.mozib.io/app-update/";
+        public const string UpdateApiAddress = @"https://api.antikmozib.com/app-update/";
 
         public const string UpdateApiAppId = "amdownloader";
 
