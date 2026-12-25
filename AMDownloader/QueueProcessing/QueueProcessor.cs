@@ -132,7 +132,7 @@ namespace AMDownloader.QueueProcessing
             if (IsBusy)
             {
                 return;
-            };
+            }
 
             _tcs = new TaskCompletionSource();
             _cts = new CancellationTokenSource();
@@ -150,9 +150,6 @@ namespace AMDownloader.QueueProcessing
             // _queueList, raising an exception.
             List<IQueueable> cached = _queueList.ToList();
 
-            Log.Debug($"First item in {nameof(QueueProcessor)}: {cached.First().Id}");
-            Log.Debug($"Last item in {nameof(QueueProcessor)}: {cached.Last().Id}");
-
             foreach (var item in cached)
             {
                 if (item.IsCompleted)
@@ -160,14 +157,20 @@ namespace AMDownloader.QueueProcessing
                     continue;
                 }
 
+                // Await semaphore here instead of inside Task.Run to ensure downloads execute in strict FIFO order.
+                try
+                {
+                    await _semaphore.WaitAsync(ct);
+                }
+                catch (OperationCanceledException)
+                {
+                    break;
+                }
+
                 var t = Task.Run(async () =>
                 {
-                    var semTask = _semaphore.WaitAsync(ct);
-
                     try
                     {
-                        await semTask;
-
                         ct.ThrowIfCancellationRequested();
 
                         // Ensure the item is still enqueued before commencing download.
@@ -197,12 +200,9 @@ namespace AMDownloader.QueueProcessing
                     }
                     finally
                     {
-                        if (semTask.Status == TaskStatus.RanToCompletion)
-                        {
-                            _semaphore.Release();
-                        }
+                        _semaphore.Release();
                     }
-                }, ct);
+                });
 
                 tasks.Add(t);
             }
